@@ -4,6 +4,8 @@ Ledger is a single-owner personal finance PWA built with Next.js, TypeScript, Ta
 
 [Set up your own hosted Ledger on Vercel](HOSTED-SETUP.md).
 
+![Ledger’s monthly budget dashboard showing spending, savings, and category details with fictional sample data](docs/ledger-monthly-budget.png)
+
 ## Run locally
 
 Use Node.js 24 LTS and npm.
