@@ -1,0 +1,65 @@
+name: Notify Ledger followers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository == 'kw170/ledger-personal-finance' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start each opted-in deployment
+        env:
+          LEDGER_FOLLOWERS: ${{ secrets.LEDGER_FOLLOWERS }}
+        run: |
+          node --input-type=module <<'JS'
+          let followers;
+          try {
+            followers = JSON.parse(process.env.LEDGER_FOLLOWERS || "[]");
+          } catch {
+            console.error("LEDGER_FOLLOWERS must be a JSON list.");
+            process.exit(1);
+          }
+          if (!Array.isArray(followers) || followers.some(follower =>
+            typeof follower?.repo !== "string" ||
+            !/^[a-z\d-]+\/[a-z\d_][a-z\d_.-]*$/i.test(follower.repo) ||
+            typeof follower.token !== "string" ||
+            !/^github_pat_[a-z\d_]+$/i.test(follower.token))) {
+            console.error("Each follower needs an owner/repository name and a fine-grained GitHub token.");
+            process.exit(1);
+          }
+          if (!followers.length) console.log("No other Ledger sites are registered for push-triggered updates.");
+
+          for (const { repo, token } of followers) {
+            try {
+              const response = await fetch(
+                "https://api.github.com/repos/" + repo + "/actions/workflows/follow-ledger.yml/dispatches",
+                {
+                  method: "POST",
+                  redirect: "error",
+                  signal: AbortSignal.timeout(15000),
+                  headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: "Bearer " + token,
+                    "Content-Type": "application/json",
+                    "X-GitHub-Api-Version": "2026-03-10"
+                  },
+                  body: JSON.stringify({ ref: "main" })
+                }
+              );
+              if (response.ok) {
+                console.log("Started the update for " + repo + ".");
+              } else {
+                console.error("Could not start the update for " + repo + " (HTTP " + response.status + ").");
+                process.exitCode = 1;
+              }
+            } catch {
+              console.error("Could not reach GitHub to start the update for " + repo + ".");
+              process.exitCode = 1;
+            }
+          }
+          JS

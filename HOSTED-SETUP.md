@@ -55,6 +55,16 @@ Your copy already includes **Follow Ledger main**. It checks the original projec
 
 If you forked before **Follow Ledger main** was added, click **Sync fork → Update branch** on your fork first. When updating, keep the same Vercel project, `DATABASE_URL`, `LEDGER_KEY`, and Plaid credentials to retain your bank connections and history.
 
+### Start an update as soon as the maintainer pushes
+
+Once your first **Follow Ledger main** run succeeds, you can opt in to push-triggered updates. The maintainer tells GitHub to start the workflow in your fork. Your own workflow deploys to your own Vercel project.
+
+1. In your [GitHub token settings](https://github.com/settings/personal-access-tokens/new), create a **fine-grained token**. Set **Repository access** to **Only select repositories**, select your Ledger fork, and set **Actions** to **Read and write**. Leave the other optional permissions off. This token can manage Actions runs in that fork. [GitHub token instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+2. Give the maintainer your fork’s `owner/repo` name and the GitHub token through a secure channel. Keep your Vercel token, database details, and Plaid keys to yourself. If you prefer to keep the GitHub token to yourself as well, the hourly check works on its own.
+3. **For the maintainer:** In the original repo’s **Settings → Secrets and variables → Actions**, create or update the `LEDGER_FOLLOWERS` repository secret. Use a JSON list such as `[{"repo":"their-name/ledger-personal-finance","token":"<their fine-grained token>"}]`. Add one entry per person. Run **Notify Ledger followers → Run workflow** once to check the connection. Future pushes to `main` trigger it automatically.
+
+To stop push-triggered updates, revoke the token or ask the maintainer to remove your entry. You can still run **Follow Ledger main** yourself or use its hourly check.
+
 <details>
 <summary>Common setup problems</summary>
 
