@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Generate Ledger setup keys</title>
+  <style>
+    body { margin: 0; background: #f4f6f1; color: #18251e; font: 16px/1.5 system-ui, sans-serif; }
+    main { box-sizing: border-box; max-width: 38rem; margin: 2rem auto; padding: 1.25rem; }
+    h1 { margin: 0; line-height: 1.2; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    .key { display: flex; gap: .5rem; }
+    input, button { box-sizing: border-box; min-height: 44px; border-radius: .5rem; font: inherit; }
+    input { flex: 1; min-width: 0; padding: .5rem; border: 1px solid #808e85; background: white; font-family: monospace; }
+    button { padding: .5rem .8rem; border: 1px solid #24563f; background: #24563f; color: white; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #24563f; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Generate Ledger setup keys</h1>
+    <p>Your browser creates these keys on this page. It doesn’t send or save them. Copy them to your password manager, then paste them into your own Vercel project as instructed in the setup guide.</p>
+    <button id="generate" type="button">Generate keys</button>
+    <div id="keys" hidden>
+      <label for="LEDGER_KEY">LEDGER_KEY</label>
+      <div class="key"><input id="LEDGER_KEY" readonly autocomplete="off"><button type="button" data-key="LEDGER_KEY" aria-label="Copy LEDGER_KEY">Copy</button></div>
+      <label for="LEDGER_SETUP_CODE">LEDGER_SETUP_CODE</label>
+      <div class="key"><input id="LEDGER_SETUP_CODE" readonly autocomplete="off"><button type="button" data-key="LEDGER_SETUP_CODE" aria-label="Copy LEDGER_SETUP_CODE">Copy</button></div>
+      <label for="CRON_SECRET">CRON_SECRET</label>
+      <div class="key"><input id="CRON_SECRET" readonly autocomplete="off"><button type="button" data-key="CRON_SECRET" aria-label="Copy CRON_SECRET">Copy</button></div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const randomBytes = size => crypto.getRandomValues(new Uint8Array(size));
+    const randomHex = size => Array.from(randomBytes(size), byte => byte.toString(16).padStart(2, "0")).join("");
+    const generate = document.getElementById("generate");
+    const status = document.getElementById("status");
+    generate.addEventListener("click", () => {
+      document.getElementById("LEDGER_KEY").value = btoa(String.fromCharCode(...randomBytes(32)));
+      document.getElementById("LEDGER_SETUP_CODE").value = randomHex(20);
+      document.getElementById("CRON_SECRET").value = randomHex(32);
+      document.getElementById("keys").hidden = false;
+      generate.disabled = true;
+      status.textContent = "Keys are ready to copy.";
+    });
+    for (const button of document.querySelectorAll("[data-key]")) {
+      button.addEventListener("click", async () => {
+        const field = document.getElementById(button.dataset.key);
+        try {
+          await navigator.clipboard.writeText(field.value);
+          status.textContent = "Copied " + field.id + ".";
+        } catch {
+          field.focus();
+          field.select();
+          status.textContent = field.id + " is selected. Copy it to your clipboard.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
