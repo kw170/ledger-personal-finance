@@ -1,0 +1,58 @@
+.payroll-connection { display: flex; align-items: center; gap: 10px; padding: 12px 15px; flex-wrap: wrap; }
+.payroll-connection .settings-main { min-width: 150px; }
+.payroll-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.payroll-line-items { margin-top: 5px; }
+.income-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 17px; align-items: start; }
+.income-salary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin: 0 17px 12px; border: 1px solid var(--line); border-radius: 9px; background: #f4f7f2; }
+.income-salary span { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.income-records { margin: 0 17px 13px; }
+.income-record { border-top: 1px solid var(--line); }
+.income-record summary { display: flex; align-items: center; gap: 10px; min-height: 54px; cursor: pointer; padding: 8px 0; list-style: none; }
+.income-record summary::-webkit-details-marker { display: none; }
+.income-record summary:after { content: "›"; color: var(--green); font-size: 20px; line-height: 1; margin-left: 2px; }
+.income-record[open] summary:after { transform: rotate(90deg); }
+.income-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; padding: 1px 10px; background: #f6f8f4; border-radius: 9px; }
+.income-breakdown div { display: flex; justify-content: space-between; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+.income-breakdown span { color: var(--muted); }
+.income-edit-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 1px; }
+.paycheck-more { border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; }
+.paycheck-more summary { cursor: pointer; color: var(--green); font-size: 12px; font-weight: 650; }
+.paycheck-more .form-grid { margin-top: 10px; }
+@media(max-width: 720px) { .payroll-connection { display: flex; align-items: center; gap: 10px; padding: 12px 15px; flex-wrap: wrap; }
+.payroll-connection .settings-main { min-width: 150px; }
+.payroll-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.payroll-line-items { margin-top: 5px; }
+.income-grid { grid-template-columns: minmax(0, 1fr); } }
+@media(max-width: 420px) {
+  .income-records, .income-salary { margin-left: 10px; margin-right: 10px; }
+  .income-breakdown { grid-template-columns: 1fr; }
+}
+
+.paycheck-record { border-top: 1px solid var(--line); }
+.paycheck-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) auto; align-items: center; gap: 11px; padding: 11px 0; cursor: pointer; list-style: none; }
+.paycheck-summary::-webkit-details-marker { display: none; }
+.paycheck-summary:hover .settings-main > strong { color: var(--green); }
+.paycheck-summary .attention { color: var(--warm); }
+.paycheck-disclosure { color: var(--muted); }
+.paycheck-record[open] .paycheck-disclosure { transform: rotate(180deg); }
+.paycheck-totals, .paycheck-amounts { display: grid; gap: 8px; }
+.paycheck-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: right; }
+.paycheck-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.paycheck-totals small, .paycheck-amounts dt { display: block; color: var(--muted); font-size: 11px; line-height: 1.2; }
+.paycheck-totals strong, .paycheck-amounts dd { display: block; margin: 3px 0 0; font-size: 13px; font-weight: 680; overflow-wrap: anywhere; }
+.paycheck-deductions { margin: 0 0 11px 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #f6f8f4; }
+.paycheck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; }
+.paycheck-actions button { margin-left: auto; }
+@media(max-width: 630px) {
+  .paycheck-summary { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 7px; }
+  .paycheck-totals { grid-column: 2; grid-row: 2; text-align: left; }
+  .paycheck-disclosure { grid-column: 3; grid-row: 1; }
+  .paycheck-deductions { margin-left: 0; }
+}
+
+.income-summary-note { font-size: 12px; }
+@media(max-width: 720px) {
+  .summary-grid.income-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+.other-income-row { width: 100%; text-align: left; }
+.other-income-row:hover { background: #f5f8f3; border-radius: 8px; }

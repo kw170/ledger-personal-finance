@@ -1,0 +1,43 @@
+.net-history-panel { scroll-margin-top: 12px; }
+.net-history-panel .panel-heading, .balance-heading { flex-wrap: wrap; }
+.net-history-panel .range-tabs { flex-wrap: wrap; }
+.net-date-range { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 0 17px 10px; }
+.net-date-range label { display: grid; gap: 4px; }
+.net-date-range span, .net-applied-range, .balance-sync-note { color: var(--muted); font-size: 11px; }
+.net-date-range input { min-height: 34px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; font-size: 12px; }
+.net-applied-range, .balance-sync-note { margin: 0 17px 10px; }
+.balance-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.net-chart-controls { padding: 0 17px 9px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.net-chart-controls label, .net-chart-figure { display: grid; gap: 3px; min-width: 0; }
+.net-chart-controls label > span, .net-chart-figure small { color: var(--muted); font-size: 11px; }
+.net-chart-controls select { min-height: 34px; max-width: 100%; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line); background: #fff; font-size: 12px; }
+.net-chart-figure { text-align: right; }
+.net-chart-figure > strong { font-size: 19px; white-space: nowrap; }
+.account-balance-row { flex-wrap: nowrap; }
+.account-balance-row.selected { background: #f1f6ef; border-radius: 7px; }
+.balance-chart-link { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; text-align: left; border-radius: 6px; }
+.balance-chart-link:hover .settings-main strong { text-decoration: underline; }
+.balance-values { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
+.debt-amount { color: var(--red); }
+.balance-values small { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.contribution-table-wrap { margin: 0 17px; overflow-x: auto; }
+.contribution-table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.contribution-table th, .contribution-table td { padding: 8px 5px; border-bottom: 1px solid var(--line); text-align: right; }
+.contribution-table tr > :first-child { padding-left: 0; text-align: left; }
+.contribution-table tr > :last-child { padding-right: 0; }
+.contribution-table thead, .contribution-table tbody th span { color: var(--muted); }
+.contribution-table tbody th span { font-weight: 500; }
+.contribution-table td:last-child { font-weight: 650; }
+.contribution-estimate { display: block; color: var(--muted); font-size: 10px; white-space: normal; }
+.limit-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 17px 12px; }
+@media (max-width: 480px) {
+  .contribution-table-wrap, .limit-actions { margin-left: 12px; margin-right: 12px; }
+}
+@media (max-width: 480px) {
+  .net-chart-controls { padding: 0 11px 9px; flex-wrap: wrap; }
+  .net-chart-controls label { flex: 1 1 165px; }
+  .net-chart-figure > strong { font-size: 16px; }
+  .account-balance-row { gap: 2px; }
+  .account-balance-row .icon-button { width: 29px; }
+  .balance-chart-link { gap: 5px; }
+}

@@ -1,0 +1,51 @@
+.modal { width: min(506px, calc(100% - 24px)); max-height: min(90dvh, 790px); margin: auto; border: 1px solid var(--line); border-radius: 15px; background: #fff; color: var(--ink); overflow: auto; box-shadow: 0 16px 80px #101f1740; }
+.modal::backdrop { background: #24352ccc; opacity: .52; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 17px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; background: white; }
+.modal-head h2 { font-size: 19px; letter-spacing: -.04em; }
+.editor-form, .fund-activity { padding: 15px 17px; display: flex; flex-direction: column; gap: 11px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.field { display: grid; min-width: 0; gap: 5px; font-size: 12px; color: #4b5c50; font-weight: 630; }
+.field :is(input, select, textarea) { min-width: 0; width: 100%; min-height: 40px; border: 1px solid #dce4dc; border-radius: 8px; background: #fcfdfa; color: var(--ink); padding: 7px 9px; font-weight: 450; }
+.field textarea { resize: vertical; }
+.check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #526259; min-height: 25px; cursor: pointer; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); padding-top: 11px; margin-top: 2px; }
+.form-actions:has(> .form-error) { flex-wrap: wrap; }
+.form-actions > .form-error { flex: 0 0 100%; }
+.form-error { padding: 8px 10px; background: #fff0ed; color: #963b37; border-radius: 8px; font-size: 12px; overflow-wrap: anywhere; }
+.editor-callout { display: grid; gap: 7px; margin: 0; padding: 10px 11px; border-radius: 9px; background: #f1f6ef; color: #4e6254; font-size: 12px; }
+.modal > .editor-callout { margin: 12px 17px 0; }
+.editor-callout strong { color: var(--ink); }
+.inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.split-row { display: grid; grid-template-columns: minmax(110px, 1.7fr) minmax(70px, 1fr) 32px; gap: 5px; align-items: end; }
+.split-remaining { grid-column: 2 / -1; justify-self: end; min-height: 44px; padding-inline: 6px; }
+.fund-activity .editor-line, .summary-line { display: flex; align-items: center; justify-content: space-between; }
+.editor-line:hover { background: #f4f8f3; }
+.summary-line { border-top: 1px solid #dfe9df; padding-top: 5px; }
+.toast { z-index: 20; position: fixed; inset: auto 20px 20px auto; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; min-height: 42px; background: #244f3b; color: #fff; border-radius: 9px; box-shadow: 0 5px 20px #253e2b39; max-width: calc(100% - 28px); }
+.toast-error { background: #962e2c; }
+.toast .icon-button { color: #fff; width: 25px; height: 25px; }
+.toast .icon-button:hover { background: #ffffff23; }
+.auth { min-height: 100dvh; display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse at 10% 2%, #e2eee3, transparent 55%), var(--canvas); }
+.auth-card { width: min(100%, 420px); padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 7px 40px #2543310c; }
+.auth-card .brand { margin-bottom: 24px; }
+.auth-lock { display: inline-grid; place-items: center; width: 43px; height: 43px; border-radius: 11px; background: #e6f0e6; color: var(--green); }
+.auth h1 { margin-top: 8px; font-size: 28px; letter-spacing: -.05em; }
+.auth p { color: var(--muted); margin: 5px 0 6px; font-size: 12px; }
+.auth .editor-form { padding: 14px 0 0; }
+.auth-password { display: flex; gap: 6px; }
+.auth-password input { flex: 1; }
+.auth .form-actions { padding: 0; border: 0; }
+.auth .form-actions button { width: 100%; }
+.auth-qr { display: grid; justify-items: center; text-align: center; background: #f3f6f1; border-radius: 10px; padding: 8px; }
+.auth-qr code { overflow-wrap: anywhere; }
+.auth-demo { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; color: var(--green); font-weight: 640; margin-top: 6px; }
+.auth-demo:hover { text-decoration: underline; }
+.auth-foot { display: flex; align-items: center; gap: 6px; color: #67786b; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); font-size: 11px; }
+@media(max-width: 850px) { .toast { bottom: 69px; } }
+@media(max-width: 630px) {
+  .modal-head { padding: 10px 12px; } .editor-form, .fund-activity { padding: 12px; }
+  .field :is(input, select, textarea), .search-box input { font-size: 16px; }
+  .split-row .field :is(select, input) { font-size: 14px; }
+}
+
+.category-icon-picker { display: flex; align-items: center; gap: 8px; }

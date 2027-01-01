@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "ledger-hourly-sync": {
+      "schedule": "0 * * * *",
+      "path": "/api/jobs",
+      "requestMethod": "GET"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "2026": {
+    "employee401k": 24500,
+    "ira": 7500,
+    "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+  },
+  "2027": {
+    "employee401k": 25500,
+    "ira": 7500,
+    "source": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
+  }
+}
